@@ -269,10 +269,12 @@ function projectLinks(project, t) {
 
 function featuredWork(project, index, t, detailed = false) {
   const heading = detailed ? "h2" : "h3";
+  const iconHref = project.site || project.href;
+  const iconLabel = project.site ? t.experience.siteLabel : t.experience.codeLabel;
   return `<article class="featured-work${detailed ? " project-detail" : ""}">
     ${projectImage(project, t, !detailed)}
     <div class="work-caption"><span>${project.kind}</span><span>${project.lang}</span></div>
-    <div class="work-title-row"><${heading}><a href="${project.href}" target="_blank" rel="noopener noreferrer">${project.title}</a></${heading}><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></div>
+    <div class="work-title-row"><${heading}><a href="${project.href}" target="_blank" rel="noopener noreferrer">${project.title}</a></${heading}><a class="work-title-link" href="${iconHref}" target="_blank" rel="noopener noreferrer" aria-label="${project.title} — ${iconLabel}" title="${iconLabel}"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
     <p>${project.desc}</p>
     ${detailed ? `<ul class="project-features">${project.features.map(feature => `<li>${feature}</li>`).join("")}</ul><div class="experience-tech">${project.tech.map(tech => `<span>${tech}</span>`).join("")}</div>${projectLinks(project, t)}` : ""}
   </article>`;

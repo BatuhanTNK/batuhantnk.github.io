@@ -145,7 +145,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; }
 .work-caption { display: flex; justify-content: space-between; gap: 8px; color: var(--text-muted); font-size: 9px; margin: 12px 0 18px; }
 .work-title-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
 .work-title-row h2, .work-title-row h3 { font-size: 25px; letter-spacing: -.025em; }
-.work-title-row > i { font-size: 12px; }
+.work-title-row > i, .work-title-link { font-size: 12px; }
+.work-title-link { display: inline-flex; align-items: center; justify-content: flex-end; width: 44px; height: 44px; margin: -10px 0; flex-shrink: 0; }
 .work-title-row a:hover { color: var(--accent); }
 .featured-work > p { color: var(--text-secondary); font-size: 12px; margin-top: 12px; max-width: 54ch; }
 .more-work { margin-top: 52px; }
